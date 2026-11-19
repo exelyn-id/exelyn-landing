@@ -1,233 +1,411 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exelyn - Automasi & AI</title>
-    <!-- Menggunakan font Poppins agar tetap modern, namun dengan variasi ketebalan yang lebih tegas -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            /* Palet warna yang disesuaikan dengan exelyn_logo.png */
-            --bg-color: #050505; /* Hitam pekat */
-            --text-main: #f3f4f6; /* Putih cerah untuk keterbacaan */
-            --text-muted: #9ca3af; /* Abu-abu untuk teks deskripsi */
-            --card-bg: linear-gradient(145deg, #1a1a1a, #0d0d0d); /* Efek metalik gelap */
-            --card-border: #2a2a2a;
-            --accent-gradient: linear-gradient(90deg, #d30000, #ff5e00); /* Merah ke oranye menyala */
-            --accent-glow: rgba(255, 68, 0, 0.4);
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exelyn — Animation Skills untuk Kreator</title>
+<meta name="description" content="Skill pack animasi untuk agent AI coding. 17 gaya animasi, dari naskah sampai video vertikal 1080×1920 siap upload. Mulai gratis, upgrade ke Pro Rp29.000.">
+<meta name="theme-color" content="#0B0C10">
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exelyn — Animation Skills untuk Kreator">
+<meta property="og:description" content="Bikin video animasi vertikal tanpa aplikasi edit. 17 gaya, satu perintah. Mulai gratis.">
+<meta property="og:image" content="assets/product-pro.png">
+<meta name="twitter:card" content="summary_large_image">
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-color);
-            /* Menambahkan efek cahaya samar di latar belakang atas */
-            background-image: radial-gradient(circle at top center, rgba(138, 0, 0, 0.15) 0%, transparent 50%);
-            background-attachment: fixed;
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 2rem 1rem;
-            line-height: 1.5;
-        }
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 
-        .container {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+<style>
+:root{
+  /* Palet diambil langsung dari logo Exelyn: ember kuning → oranye → merah */
+  --ember-1:#FFD000;
+  --ember-2:#FF8000;
+  --ember-3:#FF2A38;
+  --ember-deep:#99000D;
+  --spark:#00E5FF;
 
-        /* Bagian Header / Profil */
-        .header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
+  --bg:#0B0C10;
+  --bg-soft:#111318;
+  --card:#14161C;
+  --card-hi:#191C24;
+  --line:rgba(255,255,255,.09);
+  --line-hi:rgba(255,128,0,.34);
+  --text:#EAF2FF;
+  --muted:#9BA4B5;
+  --muted-dim:#6E7787;
 
-        .profile-pic {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            /* Border dan efek glow merah ala logo */
-            border: 3px solid #ff2a00;
-            box-shadow: 0 0 20px var(--accent-glow);
-            margin-bottom: 1rem;
-        }
+  --grad-ember:linear-gradient(120deg,#FFD000 0%,#FF8000 48%,#FF2A38 100%);
+  --glow-ember:rgba(255,80,16,.38);
+  --radius:18px;
+  --max:560px;
+}
 
-        .username {
-            font-size: 1.35rem;
-            font-weight: 800; /* Lebih tebal agar terlihat bold dan techy */
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
 
-        .bio {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
+/* ============ Latar: cahaya ember + grid halus ============ */
+.bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-fx::before{
+  content:'';position:absolute;inset:-20% -10% auto -10%;height:120vh;
+  background:
+    radial-gradient(46% 34% at 50% -6%,rgba(255,80,16,.30),transparent 72%),
+    radial-gradient(38% 30% at 88% 12%,rgba(255,208,0,.13),transparent 70%),
+    radial-gradient(42% 32% at 8% 18%,rgba(153,0,13,.26),transparent 72%);
+  filter:blur(4px);
+}
+.bg-fx::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(120% 80% at 50% 0%,#000 10%,transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 80% at 50% 0%,#000 10%,transparent 78%);
+}
 
-        /* Bagian Daftar Produk */
-        .products-grid {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
+.wrap{position:relative;z-index:1;width:100%;max-width:var(--max);margin:0 auto;padding:2rem 1.15rem 3rem}
 
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            overflow: hidden;
-            text-decoration: none;
-            color: inherit;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease; /* Transisi diperhalus */
-            display: flex;
-            flex-direction: column;
-        }
+/* ============ Header ============ */
+.hero{text-align:center;padding-top:.5rem}
 
-        /* Efek saat card diklik/ditekan (Interaksi Glow) */
-        .product-card:active, .product-card:hover {
-            transform: translateY(-5px);
-            border-color: #ff2a00;
-            box-shadow: 0 8px 25px var(--accent-glow);
-        }
+.logo-ring{
+  width:104px;height:104px;margin:0 auto 1.15rem;position:relative;
+  display:grid;place-items:center;
+}
+.logo-ring::before{
+  content:'';position:absolute;inset:-14px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,80,16,.45),rgba(255,42,56,.12) 62%,transparent 78%);
+  filter:blur(9px);
+  animation:breathe 5.5s ease-in-out infinite;
+}
+.logo-ring img{
+  width:100%;height:100%;border-radius:26px;position:relative;
+  border:1px solid rgba(255,128,0,.30);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 34px rgba(0,0,0,.55),0 0 34px rgba(255,80,16,.24);
+}
+@keyframes breathe{0%,100%{opacity:.72;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
 
-        .product-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background-color: #111;
-            /* Opsional: Membuat gambar sedikit gelap, akan terang saat dihover */
-            opacity: 0.85;
-            transition: opacity 0.3s ease;
-        }
+.brand-name{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:1.55rem;letter-spacing:.26em;text-transform:uppercase;
+  background:var(--grad-ember);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 0 16px rgba(255,80,16,.42));
+  margin-bottom:.45rem;
+}
+.tagline{font-size:.94rem;color:var(--muted);max-width:26rem;margin:0 auto}
+.tagline strong{color:var(--text);font-weight:600}
 
-        .product-card:active .product-image, .product-card:hover .product-image {
-            opacity: 1;
-        }
+/* ============ Judul bagian ============ */
+.section-head{margin:2.6rem 0 1.05rem;display:flex;align-items:center;gap:.7rem}
+.section-head h2{
+  font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ember-1);
+  white-space:nowrap;
+}
+.section-head .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,128,0,.4),transparent)}
 
-        .product-content {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
+/* ============ Kartu produk ============ */
+.products{display:flex;flex-direction:column;gap:1.1rem}
 
-        .product-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
+.product-card{
+  display:block;position:relative;text-decoration:none;color:inherit;
+  background:linear-gradient(160deg,var(--card-hi),var(--card));
+  border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  transition:transform .28s cubic-bezier(.2,.8,.3,1),border-color .28s,box-shadow .28s;
+}
+.product-card::before{
+  /* garis ember di tepi atas */
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--grad-ember);opacity:.55;transition:opacity .28s;
+}
+.product-card:hover,.product-card:focus-visible{
+  transform:translateY(-4px);
+  border-color:var(--line-hi);
+  box-shadow:0 16px 40px rgba(0,0,0,.62),0 0 30px var(--glow-ember);
+  outline:none;
+}
+.product-card:hover::before,.product-card:focus-visible::before{opacity:1}
 
-        .product-desc {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-        }
-        
-        .action-button {
-            margin-top: 0.75rem;
-            background: var(--accent-gradient);
-            color: white;
-            text-align: center;
-            padding: 0.75rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(211, 0, 0, 0.3);
-            transition: opacity 0.2s;
-        }
+.thumb{position:relative;overflow:hidden;background:#0d0f14;line-height:0}
+.thumb img{width:100%;height:auto;display:block;transition:transform .5s ease}
+.product-card:hover .thumb img{transform:scale(1.03)}
 
-        .product-card:active .action-button, .product-card:hover .action-button {
-            opacity: 0.9;
-        }
+.tag{
+  position:absolute;top:.7rem;left:.7rem;
+  font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  padding:.34rem .62rem;border-radius:999px;
+  background:rgba(11,12,16,.82);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);color:var(--text);
+}
+.tag.free{color:#B8FF3C;border-color:rgba(184,255,60,.42)}
+.tag.pro{color:var(--ember-1);border-color:rgba(255,208,0,.46)}
+.tag.best{
+  left:auto;right:.7rem;color:#0B0C10;
+  background:var(--grad-ember);border:none;
+  box-shadow:0 4px 16px rgba(255,80,16,.45);
+}
 
-        /* Footer */
-        .footer {
-            margin-top: 3rem;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-align: center;
-            letter-spacing: 1px;
-        }
-    </style>
+.body{padding:1.05rem 1.1rem 1.15rem}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin-bottom:.4rem}
+.p-title{font-family:'Space Grotesk',sans-serif;font-size:1.06rem;font-weight:700;letter-spacing:-.01em}
+.p-price{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.02rem;white-space:nowrap}
+.p-price.free{color:#B8FF3C}
+.p-price .strike{display:block;font-size:.72rem;font-weight:500;color:var(--muted-dim);text-decoration:line-through;text-align:right}
+.p-desc{font-size:.855rem;color:var(--muted);line-height:1.55}
+
+.feats{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:.7rem}
+.feat{
+  font-size:.68rem;font-weight:600;color:#C6CEDA;
+  padding:.26rem .55rem;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+}
+
+.cta{
+  margin-top:.95rem;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.72rem 1rem;border-radius:12px;
+  font-weight:800;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;
+  transition:filter .22s,transform .22s;
+}
+.cta.free{
+  background:rgba(184,255,60,.10);color:#B8FF3C;
+  border:1px solid rgba(184,255,60,.38);
+}
+.cta.pro{
+  background:var(--grad-ember);color:#0B0C10;
+  box-shadow:0 6px 22px rgba(255,80,16,.34);
+}
+.product-card:hover .cta{filter:brightness(1.08)}
+.product-card:hover .cta.pro{transform:translateY(-1px)}
+
+/* ============ Kartu link kecil ============ */
+.links{display:grid;grid-template-columns:1fr;gap:.7rem}
+.link-card{
+  display:flex;align-items:center;gap:.85rem;
+  padding:.85rem .95rem;text-decoration:none;color:inherit;
+  background:linear-gradient(150deg,var(--card-hi),var(--card));
+  border:1px solid var(--line);border-radius:14px;
+  transition:border-color .24s,transform .24s,box-shadow .24s;
+}
+.link-card:hover,.link-card:focus-visible{
+  border-color:var(--line-hi);transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(255,80,16,.18);
+  outline:none;
+}
+.link-ico{
+  width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,128,0,.11);border:1px solid rgba(255,128,0,.26);
+}
+.link-ico svg{width:19px;height:19px;stroke:var(--ember-2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.link-ico.wa svg{stroke:#4ADE80}
+.link-ico.wa{background:rgba(74,222,128,.10);border-color:rgba(74,222,128,.26)}
+.link-ico.yt svg{stroke:#FF4D4D}
+.link-ico.yt{background:rgba(255,77,77,.10);border-color:rgba(255,77,77,.26)}
+.link-text{flex:1;min-width:0}
+.link-title{font-size:.9rem;font-weight:600;display:block}
+.link-sub{font-size:.74rem;color:var(--muted);display:block;margin-top:.1rem}
+.link-arrow{color:var(--muted-dim);flex:none;transition:transform .24s,color .24s}
+.link-card:hover .link-arrow{transform:translateX(3px);color:var(--ember-2)}
+
+/* ============ Strip kepercayaan ============ */
+.trust{
+  margin-top:1.6rem;padding:1rem 1.05rem;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.022);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center;
+}
+.trust div{border-right:1px solid var(--line)}
+.trust div:last-child{border-right:none}
+.trust b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.06rem;color:var(--ember-1)}
+.trust span{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+
+/* ============ Footer ============ */
+.footer{
+  margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid var(--line);
+  text-align:center;font-size:.73rem;color:var(--muted-dim);letter-spacing:.03em;
+}
+.footer a{color:var(--muted);text-decoration:none}
+.footer a:hover{color:var(--ember-2)}
+
+/* ============ Muncul halus ============ */
+.reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.8,.3,1) forwards}
+.reveal:nth-child(1){animation-delay:.04s}
+.reveal:nth-child(2){animation-delay:.1s}
+.reveal:nth-child(3){animation-delay:.16s}
+.reveal:nth-child(4){animation-delay:.22s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ============ Layar lebar ============ */
+@media (min-width:720px){
+  :root{--max:920px}
+  .wrap{padding:3rem 1.5rem 4rem}
+  .products{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
+  .product-card{display:flex;flex-direction:column}
+  .product-card .body{flex:1;display:flex;flex-direction:column}
+  .product-card .cta{margin-top:auto}
+  .product-card .feats{margin-bottom:.95rem}
+  .links{grid-template-columns:1fr 1fr}
+  .logo-ring{width:112px;height:112px}
+  .brand-name{font-size:1.75rem}
+}
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- HEADER: Profil Exelyn -->
-        <header class="header">
-            <!-- Ganti src di bawah dengan logo exelyn_logo.png atau foto profil barumu -->
-            <img src="assets/exelyn_logo.png" alt="Profil Exelyn" class="profile-pic">
-            <h1 class="username">@exelyn.id</h1>
-            <p class="bio">Level Up Your Work with AI & Automation ⚡️</p>
-        </header>
+<div class="bg-fx" aria-hidden="true"></div>
 
-        <!-- DAFTAR PRODUK -->
-        <main class="products-grid">
-            
-            <!-- BLOCK PRODUK 1 -->
-            <a href="https://wa.me/6285829385062?text=Halo%20Exelyn%2C%20saya%20mau%20pesen%20jasa%20Automasi%20dan%20Web%20App" target="_blank" class="product-card">
-                <img src="assets/produk_A.png" alt="Produk A" class="product-image">
-                <div class="product-content">
-                    <h2 class="product-title">Jasa Buat Web App (Promo Pukul Rata Rp99k)</h2>
-                    <p class="product-desc">Jasa pembuatan web app custom tingkat advance berbasis Apps Script dan Google Sheets, estimasi selesai 1 hari (Harga Rp99k hanya untuk 20 pemesan saja).</p>
-                    <div class="action-button">Mau Dibuatin</div>
-                </div>
-            </a>
+<div class="wrap">
 
-            <!-- BLOCK PRODUK 2 -->
-            <a href="http://lynk.id/exelyn.id/gemw9l6941dz" target="_blank" class="product-card">
-                <img src="assets/produk_B.png" alt="Produk B" class="product-image">
-                <div class="product-content">
-                    <h2 class="product-title">Tools Pembuat Prompt Web App (GRATIS)</h2>
-                    <p class="product-desc">Tools untuk membuat Mega Prompt yang akan digunakan dalam membuat web app berbasis Apps Script dan Google Sheet, hemat waktu belasan jam!</p>
-                    <div class="action-button">Saya Mau!</div>
-                </div>
-            </a>
-
-            <!-- BLOCK PRODUK 3 -->
-            <a href="http://lynk.id/exelyn.id/1prv1eo6qxxg" target="_blank" class="product-card">
-                <img src="assets/produk_C.png" alt="Produk C" class="product-image">
-                <div class="product-content">
-                    <h2 class="product-title">Private Mentoring + Grup WA</h2>
-                    <p class="product-desc">Belajar Web App Langsung dari nol sampai mahir bersama Exelyn! Ada sesi zoom meeting tiap minggu + grup WA eksklusif!</p>
-                    <div class="action-button">Ikut! (Slot Terbatas)</div>
-                </div>
-            </a>
-
-            <!-- BLOCK PRODUK 4 -->
-            <a href="http://lynk.id/exelyn.id" target="_blank" class="product-card">
-                <img src="assets/exelyn_logo.png" alt="Produk D" class="product-image">
-                <div class="product-content">
-                    <h2 class="product-title">Produk Exelyn Lainnya</h2>
-                    <p class="product-desc">Produk-produk automasi, AI, dan tools lainnya untuk memudahkan bisnis dan pekerjaan, oleh Exelyn.</p>
-                    <div class="action-button">Lihat</div>
-                </div>
-            </a>
-            
-        </main>
-
-        <footer class="footer">
-            <p>&copy; 2026 Exelyn AI. All rights reserved.</p>
-        </footer>
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="logo-ring">
+      <img src="assets/exelyn_logo.png" alt="Logo Exelyn" width="104" height="104">
     </div>
+    <h1 class="brand-name">Exelyn</h1>
+    <p class="tagline">
+      Skill pack animasi untuk <strong>agent AI coding</strong>.
+      Sebut gaya dan topiknya — video vertikal <strong>1080×1920</strong> jadi sendiri.
+    </p>
+  </header>
+
+  <!-- ================= PRODUK ================= -->
+  <div class="section-head">
+    <h2>Produk</h2>
+    <div class="rule"></div>
+  </div>
+
+  <main class="products">
+
+    <!-- FREE -->
+    <a class="product-card reveal"
+       href="http://lynk.id/exelyn.id/yk8p5lg3v0n1"
+       target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="assets/product-free.png" alt="Exelyn Animation Skills Free Edition" loading="lazy">
+        <span class="tag free">Gratis</span>
+      </div>
+      <div class="body">
+        <div class="title-row">
+          <h3 class="p-title">Animation Skills — Free</h3>
+          <div class="p-price free">Rp0</div>
+        </div>
+        <p class="p-desc">
+          10 gaya animasi siap pakai. Satu perintah, langsung jadi video vertikal.
+          Cocok buat coba dulu sebelum upgrade.
+        </p>
+        <div class="feats">
+          <span class="feat">10 gaya</span>
+          <span class="feat">1080×1920</span>
+          <span class="feat">30 fps</span>
+          <span class="feat">Tanpa watermark</span>
+        </div>
+        <div class="cta free">Unduh Gratis →</div>
+      </div>
+    </a>
+
+    <!-- PRO -->
+    <a class="product-card reveal"
+       href="http://lynk.id/exelyn.id/gnqgkmn6jezg"
+       target="_blank" rel="noopener">
+      <div class="thumb">
+        <img src="assets/product-pro.png" alt="Exelyn Animation Skills Pro Edition" loading="lazy">
+        <span class="tag pro">Pro</span>
+        <span class="tag best">Terlaris</span>
+      </div>
+      <div class="body">
+        <div class="title-row">
+          <h3 class="p-title">Animation Skills — Pro</h3>
+          <div class="p-price">
+            Rp29.000
+            <span class="strike">Rp49.000</span>
+          </div>
+        </div>
+        <p class="p-desc">
+          17 gaya animasi, termasuk 7 gaya eksklusif. Narasi per baris dan showcase
+          17 preview. Dari naskah sampai upload terjadwal.
+        </p>
+        <div class="feats">
+          <span class="feat">17 gaya</span>
+          <span class="feat">+7 eksklusif</span>
+          <span class="feat">Voice per baris</span>
+          <span class="feat">Upload terjadwal</span>
+        </div>
+        <div class="cta pro">Ambil Pro — Rp29.000 →</div>
+      </div>
+    </a>
+
+  </main>
+
+  <!-- ================= KOMUNITAS & TUTORIAL ================= -->
+  <div class="section-head">
+    <h2>Komunitas &amp; Tutorial</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="links">
+
+    <a class="link-card reveal"
+       href="https://chat.whatsapp.com/Bu0esic5lhdCGT8X166MsF"
+       target="_blank" rel="noopener">
+      <span class="link-ico wa" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.6 9.2c.3 2.6 2.4 4.7 5 5"/></svg>
+      </span>
+      <span class="link-text">
+        <span class="link-title">Grup WA Diskusi</span>
+        <span class="link-sub">Gratis · tanya jawab seputar animasi &amp; AI</span>
+      </span>
+      <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+
+    <a class="link-card reveal"
+       href="https://youtube.com/@exelyn-id"
+       target="_blank" rel="noopener">
+      <span class="link-ico yt" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 5 2.5-5 2.5Z"/></svg>
+      </span>
+      <span class="link-text">
+        <span class="link-title">YouTube — Tutorial Panjang</span>
+        <span class="link-sub">Panduan lengkap, step by step</span>
+      </span>
+      <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+
+  </div>
+
+  <!-- ================= TRUST ================= -->
+  <div class="trust">
+    <div><b>17</b><span>gaya animasi</span></div>
+    <div><b>1080×1920</b><span>siap Reels</span></div>
+    <div><b>1×</b><span>bayar, tanpa langganan</span></div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>&copy; 2026 <a href="https://lynk.id/exelyn.id" target="_blank" rel="noopener">Exelyn</a> — Automasi &amp; AI. Semua hak dilindungi.</p>
+  </footer>
+
+</div>
 
 </body>
 </html>
